@@ -6,7 +6,7 @@ export default function ProjectsSection() {
             title: "Artesanos",
             description: "Red social desarrollada como proyecto universitario. Diseñé y optimicé la arquitectura de la base de datos y desarrolle parte de la lógica del backend. Tecnologías: PHP, MySQL.",
             image: "/assets/project-1.png",
-            link: "https://github.com/Bautimp/PI-Artesanoss",
+            link: "https://github.com/Bautimp/PI-Artesanos",
         },
         {
             title: "Gestión de Noticias",
