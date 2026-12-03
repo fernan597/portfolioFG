@@ -1,12 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="es" class="dark">
 
 <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fernando Garcia-Desarrollador Web</title>
-    
+    <title>Fernando García | Desarrollador Full Stack Jr.</title>
+    <meta
+        name="description"
+        content="Portfolio de Fernando García, Desarrollador Full Stack Jr. (Laravel, React, Node.js, Express.js, PostgreSQL, MySQL y Docker). Egresando de la Tecnicatura Universitaria en Desarrollo Web (UNSL, 2026)."
+    />
+    <meta name="theme-color" content="#09090b" />
+
+    <!-- Open Graph / Social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="Fernando García | Desarrollador Full Stack Jr." />
+    <meta
+        property="og:description"
+        content="Proyectos en producción y académicos con Laravel, React, Node.js, Express.js, PostgreSQL, MySQL y Docker."
+    />
+
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Evita destello claro en modo dark-first antes de hidratar React -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("theme");
+                if (saved === "light") {
+                    document.documentElement.classList.remove("dark");
+                } else {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (e) {
+                document.documentElement.classList.add("dark");
+            }
+        })();
+    </script>
 </head>
 
 <body>

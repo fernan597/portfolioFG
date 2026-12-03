@@ -3,25 +3,38 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --font-sans: "Poppins", sans-serif;
-    --font-mono: "Sorts Mill Goudy", monospace;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
-
     html {
+        scroll-behavior: smooth;
         @apply transition-colors duration-300;
     }
 
     body {
-        @apply bg-white text-black antialiased text-sm transition-colors duration-300;
+        @apply bg-zinc-50 text-zinc-900 antialiased text-sm leading-relaxed transition-colors duration-300 selection:bg-indigo-500/30 selection:text-indigo-200;
     }
 
     .dark body {
-        @apply bg-zinc-950 text-white;
+        @apply bg-zinc-950 text-zinc-100;
     }
 
     button {
         @apply cursor-pointer;
     }
+}
+
+.bg-tech-grid {
+    background-size: 40px 40px;
+    background-image:
+        linear-gradient(to right, rgb(113 113 122 / 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(113 113 122 / 0.08) 1px, transparent 1px);
+}
+
+.dark .bg-tech-grid {
+    background-image:
+        linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
 }

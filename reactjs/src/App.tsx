@@ -1,8 +1,9 @@
-
 import { useEffect, useState } from "react";
 
+import ContactModal from "./components/contact-modal";
 import Footer from "./components/footer";
 import LenisScroll from "./components/lenis";
+import Navbar from "./components/navbar";
 import AboutSection from "./sections/about-section";
 import ContactSection from "./sections/contact-section";
 import EducationSection from "./sections/education-section";
@@ -11,48 +12,53 @@ import HeroSection from "./sections/hero-section";
 import ProjectsSection from "./sections/projects-section";
 import SkillsSection from "./sections/skills-section";
 
+function getInitialDarkMode(): boolean {
+    if (typeof window === "undefined") return true;
+    return localStorage.getItem("theme") !== "light";
+}
+
 export default function App() {
-    const [darkMode, setDarkMode] = useState(false);
+    const [darkMode, setDarkMode] = useState<boolean>(getInitialDarkMode);
+    const [contactOpen, setContactOpen] = useState(false);
+
     useEffect(() => {
-
-          const savedTheme = localStorage.getItem("theme");
-        if (savedTheme === "dark") {
-            document.documentElement.classList.add("dark");
-            setDarkMode(true);
-        }
-    }, []);
-
-    const toggleTheme = () => {
         if (darkMode) {
-            document.documentElement.classList.remove("dark");
-            localStorage.setItem("theme", "light");
-            } else {
             document.documentElement.classList.add("dark");
             localStorage.setItem("theme", "dark");
+        } else {
+            document.documentElement.classList.remove("dark");
+            localStorage.setItem("theme", "light");
         }
+    }, [darkMode]);
 
-        setDarkMode(!darkMode);
-    };
+    const toggleTheme = () => setDarkMode((prev) => !prev);
 
     return (
-        <main className="max-md:px-4 transition-colors duration-300">
+        <div className="min-h-screen bg-zinc-50 text-zinc-900 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100">
             <LenisScroll />
 
-            <button
-             onClick={toggleTheme}
-                className="fixed top-5 right-5 z-50 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm shadow-md transition-all duration-300 hover:scale-105 dark:border-gray-700 dark:bg-zinc-900 dark:text-white"
-            >
-                {darkMode ? "☀️ Claro" : "🌙 Oscuro"}
-            </button>
+            <Navbar
+                darkMode={darkMode}
+                onToggleTheme={toggleTheme}
+                onOpenContact={() => setContactOpen(true)}
+            />
 
-            <HeroSection />
-            <AboutSection />
-            <ProjectsSection />
-            <ExperienceSection />
-            <EducationSection />
-            <SkillsSection />
-            <ContactSection />
+            <main>
+                <HeroSection onOpenContact={() => setContactOpen(true)} />
+                <AboutSection />
+                <ProjectsSection />
+                <ExperienceSection />
+                <EducationSection />
+                <SkillsSection />
+                <ContactSection onOpenContact={() => setContactOpen(true)} />
+            </main>
+
             <Footer />
-                 </main>
+
+            <ContactModal
+                open={contactOpen}
+                onClose={() => setContactOpen(false)}
+            />
+        </div>
     );
 }
