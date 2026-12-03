@@ -120,6 +120,7 @@ export const featuredProjects: ProjectItem[] = [
         ],
         accessLabel: "Desplegado en producción · Cliente",
         previewVariant: "despensa",
+        githubUrl: "https://github.com/fernan597/DespensaApp"
     },
     {
         title: "Sistema Inmobiliario",
@@ -138,6 +139,7 @@ export const featuredProjects: ProjectItem[] = [
         stack: ["React", "Node.js", "Express.js", "PostgreSQL", "JWT", "Postman"],
         accessLabel: "Proyecto en equipo · Repositorio privado",
         previewVariant: "inmobiliario",
+        githubUrl: "https://github.com/fernan597/negocios-inmobiliarios"
     },
 
     // === PROYECTOS ACADÉMICOS ===
@@ -170,6 +172,7 @@ export const featuredProjects: ProjectItem[] = [
         stack: ["CodeIgniter 4", "PHP 8", "JavaScript", "MVC"],
         accessLabel: "Proyecto académico · UNSL",
         previewVariant: "vehiculos",
+        githubUrl: "https://github.com/fernan597/RentACar",
     },
     {
         title: "Sistema de Gestión de Noticias (CMS)",
